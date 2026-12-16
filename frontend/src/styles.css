@@ -1,0 +1,95 @@
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --border: #e2e0da;
+  --accent: #3b5bdb;
+  --danger: #c92a2a;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --surface: #222220;
+    --text: #ecebe6;
+    --muted: #9a9993;
+    --border: #34332f;
+    --accent: #748ffc;
+    --danger: #ff6b6b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 { margin: 0 0 24px; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 0; }
+section { margin-top: 32px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 0.875rem; color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+input, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+
+.link-danger { background: none; color: var(--danger); padding: 0; }
+.link { background: none; color: var(--accent); padding: 0; }
+.secondary { background: none; color: var(--text); border: 1px solid var(--border); }
+.actions { display: flex; gap: 12px; align-items: center; }
+
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.card-head, .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card p { margin: 8px 0; }
+
+.badge {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.muted { color: var(--muted); font-size: 0.875rem; }
+.error { color: var(--danger); margin: 0; }
+.error-box { border-color: var(--danger); }
